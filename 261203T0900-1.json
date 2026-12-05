@@ -1,0 +1,52 @@
+{
+ "id": "261203T0900-1",
+ "category": "연예",
+ "topic": "지창욱과 김지원 사이에 불거진 팔짱 사진 열애설이 AI로 합성된 이미지에 의한 해프닝으로 밝혀졌다.",
+ "headline": [
+  "AI 합성 사진으로",
+  "번진 지창욱 김지원",
+  "황당한 열애설 해프닝"
+ ],
+ "caption": "인공지능 합성 사진으로 시작된 열애설\n\n최근 온라인에 퍼진 남녀 사진이 생성형 인공지능으로 제작된 가짜 이미지인 것으로 확인됐습니다.\n\n김지원 씨 측은 사진 속 인물은 김지원 씨가 아니며 열애설도 사실이 아니라고 밝혔습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261203T0900-1_0.jpg",
+   "credit": "SBS 뉴스"
+  },
+  {
+   "file": "261203T0900-1_1.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008873032&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872348&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "Chosunbiz",
+   "SBS 뉴스",
+   "https://www.2news.co.kr/",
+   "iMBC 연예",
+   "m.news.sbs.co.kr",
+   "news.sbs.co.kr",
+   "경기일보",
+   "뉴스1",
+   "뉴스핌",
+   "로톡뉴스",
+   "머니투데이",
+   "문화일보",
+   "세계일보",
+   "스타뉴스",
+   "스포츠경향",
+   "재경일보",
+   "조선일보",
+   "한국경제",
+   "한국경제TV"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 연예\n검증: 언론사 19곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

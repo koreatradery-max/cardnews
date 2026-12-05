@@ -1,0 +1,56 @@
+{
+ "id": "261203T1400-1",
+ "category": "연예",
+ "topic": "배우 박보검이 자신의 항공권과 숙소 정보 등 개인정보가 불법 거래되는 것에 대해 형사처벌 대상이라며 즉각 중단을 경고했다",
+ "headline": [
+  "박보검, 항공권·숙소",
+  "정보 불법 거래에",
+  "즉시 중단 경고"
+ ],
+ "caption": "개인정보 불법 거래 경고\n\n배우 박보검이 자신의 항공권과 호텔 예약 정보 등을 불법으로 거래하는 행위에 대해 직접 경고에 나섰습니다.\n\n박보검은 SNS를 통해 해당 정보의 유상 거래나 재판매는 형사처벌 대상이 될 수 있다고 지적했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261203T1400-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261203T1400-1_1.jpg",
+   "credit": "SBS 뉴스"
+  },
+  {
+   "file": "261203T1400-1_2.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261202134600005",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008875080&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008874544&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "JTBC",
+   "SBS 뉴스",
+   "YTN",
+   "شبكة تواصل الإخبارية",
+   "강원도민일보",
+   "경기일보",
+   "뉴데일리",
+   "뉴스1",
+   "뉴스핌",
+   "시사파일",
+   "씨네플레이",
+   "연합뉴스",
+   "연합뉴스TV",
+   "주간조선",
+   "중앙일보",
+   "한국경제",
+   "한국일보",
+   "헤럴드경제"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 연예\n검증: 언론사 18곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

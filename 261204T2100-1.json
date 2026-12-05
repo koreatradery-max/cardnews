@@ -1,0 +1,56 @@
+{
+ "id": "261204T2100-1",
+ "category": "대형 이슈·속보",
+ "topic": "세종시 중학교에서 발생한 흉기 피습 사건의 피의자 35세 김건학의 신상이 공개되었다.",
+ "headline": [
+  "35세 김건학",
+  "세종시 중학교",
+  "신상공개"
+ ],
+ "caption": "경찰이 스토킹 피해자가 근무하는 세종시 한 중학교에 침입해 교직원을 숨지게 한 35세 김건학의 신상정보를 공개했습니다.\n\n세종경찰청은 신상공개 심의위원회를 열어 범행의 잔인성과 피해의 중대성을 고려해 김씨의 이름과 나이, 얼굴을 공개했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261204T2100-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261204T2100-1_1.jpg",
+   "credit": "SBS 뉴스"
+  },
+  {
+   "file": "261204T2100-1_2.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": true,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261204158700063",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008878453&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008878488&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "Chosunbiz",
+   "KBS 뉴스",
+   "SBS 뉴스",
+   "경기일보",
+   "국제신문",
+   "글로벌이코노믹",
+   "뉴스1",
+   "동아일보",
+   "매일신문",
+   "세종의소리",
+   "여성신문",
+   "연합뉴스",
+   "연합뉴스TV",
+   "주간조선",
+   "중앙일보",
+   "충북일보",
+   "충청투데이",
+   "한국경제"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 대형 이슈·속보\n검증: 언론사 18곳 보도 확인 · AI 검수 통과\n⚠️ 민감 주제: 묘사 표현 자동 제거됨, 자동 승인 제외\n🤖 승인 없이 자동 업로드됩니다"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "261203T1200-1",
+ "category": "대형 이슈·속보",
+ "topic": "대법원이 김건희 전 의원의 '매관매직' 혐의에 대해 징역 5년형을 확정했다.",
+ "headline": [
+  "매관매직 혐의로",
+  "징역 5년형 확정",
+  "대법원 최종 선고"
+ ],
+ "caption": "김건희 씨 매관매직 징역 5년 확정\n\n대법원이 각종 청탁과 금품을 수수한 혐의로 기소된 김건희 씨에게 징역 5년을 선고한 원심을 확정했습니다.\n\n대법원 2부는 특정범죄가중법상 알선수재 혐의로 재판에 넘겨진 김 씨의 상고심에서 징역 5년을 선고한 원심판결을 그대로 유지했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261203T1200-1_0.jpg",
+   "credit": "STOCK PICK!"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261203088100004",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008875739&plink=RSSLINK&cooper=RSSREADER",
+  "https://www.hani.co.kr/arti/society/society_general/1290328.html"
+ ],
+ "verify": {
+  "publishers": [
+   "JTBC",
+   "KBS 뉴스",
+   "MBC 뉴스",
+   "SBS 뉴스",
+   "YTN",
+   "경향신문",
+   "국제신문",
+   "굿모닝충청",
+   "뉴스핌",
+   "뉴시스",
+   "대한경제",
+   "매일일보",
+   "연합뉴스",
+   "연합뉴스TV",
+   "조선일보",
+   "주간조선",
+   "중앙일보",
+   "한겨레"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 대형 이슈·속보\n검증: 언론사 18곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}
