@@ -1,0 +1,125 @@
+name: 오늘의 온기 자동화
+
+on:
+  # 하루 10편 (한국 시간 07:27 · 08:57 · 10:27 · 11:57 · 13:27 · 14:57 · 16:27 · 17:57 · 19:27 · 20:57)
+  # 한국 시간 = UTC+9, 정각 혼잡을 피해 조금 앞당김
+  schedule:
+    - cron: '27 22 * * *'
+    - cron: '57 23 * * *'
+    - cron: '27 1 * * *'
+    - cron: '57 2 * * *'
+    - cron: '27 4 * * *'
+    - cron: '57 5 * * *'
+    - cron: '27 7 * * *'
+    - cron: '57 8 * * *'
+    - cron: '27 10 * * *'
+    - cron: '57 11 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '직전 게시 후 50분이 안 지났어도 실행'
+        type: boolean
+        default: false
+      threads_check:
+        description: '게시 없이 스레드 연결만 점검 (토큰 연장 포함)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ongi
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CARDNEWS_KEY: ${{ secrets.CARDNEWS_KEY }}                # 텔레그램 봇이 없을 때 기존 Worker 로 알림
+      CARDNEWS_WORKER_URL: ${{ vars.CARDNEWS_WORKER_URL || 'https://tg-login.korea-trader-y.workers.dev' }}
+      CARDNEWS_MODEL: ${{ vars.CARDNEWS_MODEL }}
+      ONGI_IG_USER_ID: ${{ secrets.ONGI_IG_USER_ID }}
+      ONGI_IG_ACCESS_TOKEN: ${{ secrets.ONGI_IG_ACCESS_TOKEN }}
+      ONGI_THREADS_ACCESS_TOKEN: ${{ secrets.ONGI_THREADS_ACCESS_TOKEN }}
+      ONGI_THREADS_USER_ID: ${{ secrets.ONGI_THREADS_USER_ID }}
+      ONGI_TG_BOT_TOKEN: ${{ secrets.ONGI_TG_BOT_TOKEN }}      # 선택 (없으면 마음 갤러리 봇 → Worker 순)
+      ONGI_TG_CHAT_ID: ${{ secrets.ONGI_TG_CHAT_ID }}
+      MAEUM_TG_BOT_TOKEN: ${{ secrets.MAEUM_TG_BOT_TOKEN }}
+      MAEUM_TG_CHAT_ID: ${{ secrets.MAEUM_TG_CHAT_ID }}
+      ONGI_HANDLE: ${{ vars.ONGI_HANDLE || 'ongi__today' }}
+      ONGI_PHOTO: ${{ vars.ONGI_PHOTO || 'free' }}
+      ONGI_FORCE: ${{ inputs.force && '1' || '' }}
+      TZ: Asia/Seoul
+    steps:
+      - name: 키 확인 (인스타그램 키 등록 전이면 조용히 종료)
+        id: keys
+        run: |
+          if [ -n "$ONGI_IG_USER_ID" ] && [ -n "$ONGI_IG_ACCESS_TOKEN" ] && [ -n "$GEMINI_API_KEY" ]; then
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::ONGI_IG_USER_ID / ONGI_IG_ACCESS_TOKEN 이 아직 등록되지 않아 실행하지 않았습니다."
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.keys.outputs.ready == '1'
+
+      - uses: actions/setup-python@v6
+        if: steps.keys.outputs.ready == '1'
+        with:
+          python-version: '3.12'
+
+      - name: 스레드 연결 점검만 실행 (게시 없음)
+        if: steps.keys.outputs.ready == '1' && inputs.threads_check
+        run: python run_ongi.py threads
+
+      - name: 크롬(카드 촬영용)·라이브러리 설치
+        if: steps.keys.outputs.ready == '1' && !inputs.threads_check
+        run: |
+          pip install -q -r requirements.txt playwright
+          python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null || true
+
+      - name: 소식 고르기 → 문구·검수 → 사진 → 카드 3장
+        id: gen
+        if: steps.keys.outputs.ready == '1' && !inputs.threads_check
+        run: python run_ongi.py generate
+
+      - name: 이미지 보관 브랜치(ongi-media) 갱신 — 최근 3일치만 유지
+        if: steps.gen.outputs.made == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p _om
+          if git fetch -q --depth=1 origin ongi-media 2>/dev/null; then git archive FETCH_HEAD | tar -x -C _om; fi
+          python run_ongi.py prune _om 72
+          cp out_ongi/*.jpg _om/
+          cd _om
+          git init -q -b ongi-media
+          git config user.name "ongi-bot"
+          git config user.email "ongi-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "ongi media $(date +%F\ %R)" --allow-empty
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ongi-media
+          sleep 10
+
+      - name: 텔레그램 안내 → 인스타그램·스레드 자동 업로드
+        if: steps.gen.outputs.made == '1'
+        run: python run_ongi.py publish
+
+      - name: 스레드 토큰 연장 (하루 한 번, 실패해도 게시는 유지)
+        if: steps.gen.outputs.made == '1' && github.event.schedule == '57 11 * * *' && env.ONGI_THREADS_ACCESS_TOKEN != ''
+        continue-on-error: true
+        run: python run_ongi.py threads
+
+      - name: 게시 기록 저장 (중복 방지용)
+        if: always() && steps.gen.outputs.made == '1'
+        run: |
+          git config user.name "ongi-bot"
+          git config user.email "ongi-bot@users.noreply.github.com"
+          git add data/ongi_history.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "ongi: history $(date +%F\ %R)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

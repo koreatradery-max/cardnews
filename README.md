@@ -83,3 +83,25 @@
 
 인스타그램 키 두 개가 등록되기 전에는 예약 실행이 아무 일도 하지 않고 끝납니다. 첫 테스트: Actions → "마음 자막 자동화" → Run workflow.
 스레드 연결만 확인: Run workflow 에서 "게시 없이 스레드 연결만 점검" 체크 → 텔레그램으로 결과가 옴. 스레드 게시가 실패해도 인스타그램 게시는 그대로 유지됨.
+
+---
+
+# 오늘의 온기(@ongi__today) 훈훈한 소식 자동화
+
+하루 10번(한국 시간 07:27 · 08:57 · 10:27 · 11:57 · 13:27 · 14:57 · 16:27 · 17:57 · 19:27 · 20:57) 1개월 이내의 국내·해외 훈훈한 소식을 하나 골라 카드 3장(표지 → 이야기 → 결말)을 만들고, **승인 없이** 인스타그램과 스레드에 캐러셀로 올립니다. 텔레그램에는 어떤 사진·글을 올리는지와 추천 노래가 갑니다.
+
+- 수집: Bing 뉴스(한국어 미담 검색어) + 기존 언론사 RSS 미담 기사 + Good News Network·Positive News + Bing 영어 검색 (`ongi/collect.py`)
+- 고르기·문구: Gemini(기존 `GEMINI_API_KEY`) — 이미 다룬 소식 제외(45일), 구글 뉴스에서 다른 보도 확인, 팩트체크 2회, 자료에 없는 숫자가 있으면 폐기 (`ongi/write.py`)
+- 사진: 위키미디어 공용의 무료 라이선스 '비슷한 장면' 사진 6장 중 AI 가 가장 자연스러운 것 선택. 촬영자·라이선스는 설명글에 표기. 저장소 변수 `ONGI_PHOTO=article` 이면 기사 대표 사진을 먼저 씀(저작권 위험)
+- 디자인 원본: `ongi/templates/cover.html`, `story.html`, `end.html`
+- 이미지는 `ongi-media` 브랜치에 3일치 보관
+
+| 종류 | 이름 | 값 |
+|---|---|---|
+| Secret | `ONGI_IG_USER_ID` | @ongi__today 인스타그램 사용자 ID (숫자) |
+| Secret | `ONGI_IG_ACCESS_TOKEN` | @ongi__today 장기 토큰 (`instagram_business_basic`, `instagram_business_content_publish`) — 60일마다 갱신 |
+| Secret | `ONGI_THREADS_ACCESS_TOKEN` | @ongi__today 스레드 장기 토큰 (`threads_basic`, `threads_content_publish`). 하루 한 번 자동 연장 |
+| Secret (선택) | `ONGI_THREADS_USER_ID` | 비우면 토큰 주인 계정 |
+| Secret (선택) | `ONGI_TG_BOT_TOKEN`, `ONGI_TG_CHAT_ID` | 없으면 마음 갤러리 봇(`MAEUM_TG_*`) → 기존 Worker 순으로 보냄 |
+
+첫 테스트: Actions → "오늘의 온기 자동화" → Run workflow (force 체크).
