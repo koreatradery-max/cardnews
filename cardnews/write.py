@@ -57,10 +57,16 @@ def llm(system, user, max_tokens=4096, image_jpeg=None):
                 break
             except urllib.error.HTTPError as e:
                 last = RuntimeError(f"{model}: HTTP {e.code} {e.read()[:200].decode('utf-8', 'replace')}")
-                if e.code == 429 and attempt == 0:      # 분당 한도: 잠깐 쉬고 한 번 더
-                    time.sleep(20)
+                if e.code in (429, 500, 502, 503, 504) and attempt == 0:   # 분당 한도·일시 과부하: 잠깐 쉬고 한 번 더
+                    time.sleep(20 if e.code == 429 else 10)
                     continue
                 break                                    # 한도 초과·모델 없음 → 다음 모델
+            except (urllib.error.URLError, TimeoutError, OSError) as e:   # 연결 끊김·응답 시간 초과
+                last = RuntimeError(f"{model}: 연결 오류 {e}")
+                if attempt == 0:
+                    time.sleep(10)
+                    continue
+                break
     raise last or RuntimeError("LLM 호출 실패")
 
 

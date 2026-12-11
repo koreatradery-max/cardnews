@@ -55,7 +55,22 @@ def generate():
         raise RuntimeError(f"뉴스 후보가 너무 적습니다 ({len(cands)}건). 수집 채널을 확인하세요.")
     log(f"   후보 {len(cands)}건")
     log("2) 이슈 선별")
-    picks = write.select_issues(cands, trends, [h["topic"] for h in history], config.SETS_PER_RUN + 5)
+    picks, why = None, ""
+    for attempt in range(3):             # Gemini 가 잠깐 오류를 내거나 응답 형식이 깨져도 회차 전체가 멈추지 않게
+        try:
+            picks = write.select_issues(cands, trends, [h["topic"] for h in history], config.SETS_PER_RUN + 5)
+            break
+        except Exception as e:
+            why = str(e)[:300]
+            log(f"   이슈 선별 실패 ({attempt + 1}/3): {why}")
+            if attempt < 2:
+                time.sleep(30)
+    if picks is None:                    # 세 번 다 실패: 이번 회차만 건너뛰고 텔레그램으로 알린다 (실행은 실패로 남기지 않음)
+        json.dump({"at": now.isoformat(), "ids": [], "auto_min": 0, "reason": f"카드뉴스: 이슈 선별(AI)이 3번 실패해 이번 회차를 건너뜁니다.\n{why}"},
+                  open(os.path.join(config.OUT_DIR, "pending.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        save_history(history)
+        log("완료: 0세트 (이슈 선별 실패로 건너뜀)")
+        return []
     made = []
     for issue in picks:
         if len(made) >= config.SETS_PER_RUN:
@@ -272,7 +287,7 @@ def notify():
     ids = pending.get("ids", [])
     auto_min = float(pending.get("auto_min", 0))
     if not ids:
-        telegram.send_text("카드뉴스: 이번 회차에는 올릴 만한 새 이슈를 만들지 못했습니다.")
+        telegram.send_text(pending.get("reason") or "카드뉴스: 이번 회차에는 올릴 만한 새 이슈를 만들지 못했습니다.")
         return
     sent = []
     for sid in ids:
