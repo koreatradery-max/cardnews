@@ -18,12 +18,14 @@ def avatar():
 
 def cards(item, scene_svg):
     esc = html.escape
-    longest = max(len(item["line1"]), len(item["line2"]))
-    qsize = "64" if longest <= 14 else "60"     # 자막 글씨: 기본 64px, 긴 줄은 60px
+    lines = item.get("lines") or [item["line1"], item["line2"]]
+    longest = max(len(x) for x in lines)
+    qsize = "58" if len(lines) >= 3 else ("64" if longest <= 14 else "60")   # 자막 글씨: 기본 64px, 긴 줄 60px, 3줄 58px
     one = fill("card1.html", {
         "SCENE": scene_svg,
         "WALL": config.WALLS[item["mode"]][1],
-        "QUOTE": f'{esc(item["line1"])}<br>{esc(item["line2"])}',
+        "QUOTE": "<br>".join(esc(x) for x in lines),
+        "ATTR": ("— " + esc(item["attr"])) if item.get("attr") else "",
         "TITLE": esc(item["title"]),
         "DATE": item["date"],
         "QSIZE": qsize,

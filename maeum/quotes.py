@@ -88,26 +88,48 @@ def bank_for(slot):
     return MORNING if slot == "아침" else (LUNCH if slot == "점심" else BANK)
 
 
-def from_bank(history, rnd, slot="저녁"):
+def _item(lines, title, caption, kind, source, attr=""):
+    return {"lines": list(lines), "line1": lines[0], "line2": " ".join(lines[1:]), "title": title,
+            "caption": caption, "attr": attr, "kind": kind, "source": source}
+
+
+def from_bank(history, rnd, slot="저녁", kind="힘이 되는 글"):
     used = recent(history)
     bank = bank_for(slot)
     pool = [b for b in bank if b[2] not in used and (b[0] + b[1]) not in used] or list(bank)
     l1, l2, title, cap = rnd.choice(pool)
-    return {"line1": l1, "line2": l2, "title": title, "caption": cap, "source": "bank"}
+    return _item([l1, l2], title, cap, kind, "bank")
 
 
-SYS = """너는 인스타그램 위로 계정 '마음 갤러리'의 드라마 작가다. 많은 사람이 울컥했던 인기 드라마의 명장면처럼, 한 인물이 지친 사람에게 건네는 감동적인 대사 한 마디를 쓴다.
+def from_sayings(history, rnd):
+    from .sayings import SAYINGS
+    used = recent(history)
+    pool = [x for x in SAYINGS if x[2] not in used] or list(SAYINGS)
+    lines, attr, title, cap = rnd.choice(pool)
+    return _item(lines, title, cap, "명언", "sayings", attr)
+
+
+# 매 편마다 섞는 글 종류 (명언은 출처가 확실한 목록에서만, 나머지는 새로 창작)
+KINDS = {
+    "드라마 대사": (3, "많은 사람이 울컥했던 인기 드라마의 명장면처럼, 한 인물이 지친 사람에게 직접 건네는 감동적인 대사 한 마디. "
+                     "반말이나 다정한 존댓말의 말하는 투로, 장면이 떠오르게."),
+    "명언": (3, ""),
+    "감동의 글": (2, "읽는 순간 마음이 뭉클해지는 짧은 글. 가족·친구·나 자신을 떠올리게 하는 따뜻한 문장."),
+    "힘이 되는 글": (2, "지친 하루 끝에 다시 힘을 내게 하는 담백한 응원 한마디."),
+}
+
+
+SYS = """너는 인스타그램 위로 계정 '마음 갤러리'의 작가다. 오늘 쓸 글의 종류: {kind} — {style}
 규칙:
-- 실제 드라마 속 대사처럼 말하는 투(반말 또는 다정한 존댓말)로, 듣는 사람에게 직접 건네는 한 마디. 장면이 떠오르게.
-- 반드시 직접 지은 새 대사. 실제 드라마·영화·노래 가사·책·명언을 그대로 쓰거나 살짝 바꿔 쓰지 말 것.
+- 반드시 직접 지은 새 글. 실제 드라마·영화 대사, 노래 가사, 책, 유명인 명언을 그대로 쓰거나 살짝 바꿔 쓰지 말 것.
 - 2줄. 각 줄 공백 포함 16자 이하. 짧고 담백하게, 마지막에 여운. 설교·훈계·과장 금지.
 - 죽음·자해·질병·종교·정치 언급 금지. 누구에게나 공유할 수 있는 말.
-- title: 그 장면의 이름 같은 2~8자 작품명 (예: 퇴근길 버스, 늦은 답장). 따옴표·괄호 없이.
-- caption: 인스타그램 본문 1~2문장, 50자 안팎, 장면을 설명하듯. 이모지 없이.
-JSON 하나만 출력: {"line1":"","line2":"","title":"","caption":""}"""
+- title: 그 글에 어울리는 2~8자 작품명 (예: 퇴근길 버스, 늦은 답장). 따옴표·괄호 없이.
+- caption: 인스타그램 본문 1~2문장, 50자 안팎. 이모지 없이.
+JSON 하나만 출력: {{"line1":"","line2":"","title":"","caption":""}}"""
 
 
-def valid(d):
+def valid(d, kind="힘이 되는 글"):
     try:
         l1, l2, t, c = (str(d[k]).strip() for k in ("line1", "line2", "title", "caption"))
     except (KeyError, TypeError):
@@ -115,7 +137,7 @@ def valid(d):
     bad = any(x in (l1 + l2 + t + c) for x in "<>{}\"#@")
     if not (l1 and l2 and t and c) or bad or len(l1) > config.MAX_LINE or len(l2) > config.MAX_LINE or len(t) > 10 or len(c) > 120:
         return None
-    return {"line1": l1, "line2": l2, "title": t.strip("〈〉<>「」"), "caption": c, "source": "gemini"}
+    return _item([l1, l2], t.strip("〈〉<>「」"), c, kind, "gemini")
 
 
 MOODS = {
@@ -128,17 +150,27 @@ MOODS = {
 }
 
 
+def choose_kind(history, rnd):
+    last = history[-1].get("kind") if history else None
+    names = [k for k in KINDS if k != last]
+    return rnd.choices(names, weights=[KINDS[k][0] for k in names])[0]
+
+
 def pick(history, rnd, slot="저녁"):
-    """새 문구 1개. Gemini 가 실패하거나 규칙에 안 맞으면 문구 모음에서 고른다."""
+    """매번 글 종류를 랜덤으로 섞어 1편을 고른다. 명언은 목록에서, 나머지는 Gemini 로 새로 쓰고 실패하면 문구 모음."""
+    kind = choose_kind(history, rnd)
+    if kind == "명언":
+        return from_sayings(history, rnd)
     try:
         from cardnews import write
         used = [f"{h.get('line1', '')} / {h.get('line2', '')} ({h.get('title', '')})" for h in history[-60:]]
         tone, moods = MOODS.get(slot, MOODS["저녁"])
+        sys_prompt = SYS.format(kind=kind, style=KINDS[kind][1])
         user = f"시간대: {slot} — {tone}\n오늘의 상황: {rnd.choice(moods)}\n최근에 쓴 문장(겹치지 말 것):\n" + "\n".join(used or ["(없음)"])
         for _ in range(2):
-            d = valid(write.parse_json(write.llm(SYS, user, max_tokens=400)))
+            d = valid(write.parse_json(write.llm(sys_prompt, user, max_tokens=400)), kind)
             if d and d["title"] not in recent(history) and (d["line1"] + d["line2"]) not in recent(history):
                 return d
     except Exception as e:  # 키 없음·한도 초과 등
         print("Gemini 문구 실패 → 문구 모음 사용:", e)
-    return from_bank(history, rnd, slot)
+    return from_bank(history, rnd, slot, kind)

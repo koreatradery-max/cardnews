@@ -57,13 +57,16 @@ def generate(chrome=None, count=1):
         items.append(item)
         seen.append(item)
         prev_mode = mode
-        print("만듦:", item["title"], "|", item["line1"], "/", item["line2"], "|", config.WALLS[mode][0], "|", item["source"])
+        print("만듦:", item.get("kind"), "|", item["title"], "|", " / ".join(item["lines"]), "|", config.WALLS[mode][0], "|", item["source"])
     json.dump(items, open(PENDING, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return True
 
 
 def caption(item):
-    return f"{item['line1']}\n{item['line2']}\n\n{item['caption']}\n\n〈{item['title']}〉 · 매일 당신에게 대사 하나 @{config.HANDLE}\n\n{config.HASHTAGS}"
+    body = "\n".join(item.get("lines") or [item["line1"], item["line2"]])
+    if item.get("attr"):
+        body += f"\n— {item['attr']}"
+    return f"{body}\n\n{item['caption']}\n\n〈{item['title']}〉 · 매일 당신에게 대사 하나 @{config.HANDLE}\n\n{config.HASHTAGS}"
 
 
 def wait_public(urls, limit=120):
@@ -109,7 +112,7 @@ def do_publish():
             except Exception as e2:
                 print("텔레그램 알림 실패:", e2)
             print("업로드 실패:", e)
-        history.append({k: item.get(k) for k in ("id", "at", "title", "line1", "line2", "mode", "song", "source", "status", "link")})
+        history.append({k: item.get(k) for k in ("id", "at", "kind", "title", "line1", "line2", "attr", "mode", "song", "source", "status", "link")})
         save_history(history)
     if failed:
         sys.exit(1)

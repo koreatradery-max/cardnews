@@ -26,8 +26,10 @@ def tg_text(text):
 
 
 def tg_preview(item, urls):
-    head = f"🎬 마음 갤러리 시안 · {item['date']} {item['slot']}\n〈{item['title']}〉 · 벽 {config.WALLS[item['mode']][0]}\n\n" \
-           f"{item['line1']}\n{item['line2']}\n\n"
+    lines = "\n".join(item.get("lines") or [item["line1"], item["line2"]])
+    attr = f"\n— {item['attr']}" if item.get("attr") else ""
+    head = f"🎬 마음 갤러리 시안 · {item['date']} {item['slot']} · {item.get('kind', '')}\n〈{item['title']}〉 · 벽 {config.WALLS[item['mode']][0]}\n\n" \
+           f"{lines}{attr}\n\n"
     if item.get("song"):
         from . import songs
         head += f"🎵 추천 노래: {item['song']}\n{songs.link(item['song'])}\n\n"
