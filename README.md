@@ -77,6 +77,9 @@
 | Secret | `MAEUM_IG_USER_ID` | 새 인스타그램 계정의 사용자 ID (숫자) |
 | Secret | `MAEUM_IG_ACCESS_TOKEN` | 새 계정의 장기 액세스 토큰 (`instagram_business_basic`, `instagram_business_content_publish`) — 60일마다 갱신 |
 | Variable | `MAEUM_HANDLE` | 새 계정 아이디 (기본 `maeum.gallery`, @ 없이) — 2장에 표시됨 |
+| Secret (선택) | `MAEUM_THREADS_ACCESS_TOKEN` | @maeum.gallery 스레드 장기 토큰 (`threads_basic`, `threads_content_publish`). 넣으면 인스타그램 게시 직후 같은 2장을 스레드에도 올림. 매일 저녁 회차에 자동 연장 시도 |
+| Secret (선택) | `MAEUM_THREADS_USER_ID` | 스레드 사용자 ID. 비우면 토큰 주인 계정(`me`) |
 | Secret (선택) | `MAEUM_TG_BOT_TOKEN`, `MAEUM_TG_CHAT_ID` | 넣으면 시안 2장을 사진 앨범으로 받음. 없으면 기존 Worker 로 사진 링크가 옴 |
 
 인스타그램 키 두 개가 등록되기 전에는 예약 실행이 아무 일도 하지 않고 끝납니다. 첫 테스트: Actions → "마음 자막 자동화" → Run workflow.
+스레드 연결만 확인: Run workflow 에서 "게시 없이 스레드 연결만 점검" 체크 → 텔레그램으로 결과가 옴. 스레드 게시가 실패해도 인스타그램 게시는 그대로 유지됨.

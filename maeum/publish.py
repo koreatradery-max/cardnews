@@ -1,4 +1,4 @@
-"""텔레그램 미리보기 → 인스타그램 캐러셀(2장) 자동 게시 → 완료 알림."""
+"""텔레그램 미리보기 → 인스타그램 캐러셀(2장) 자동 게시 → 스레드 동시 게시 → 완료 알림."""
 import json, time, urllib.error, urllib.parse, urllib.request
 from . import config
 
@@ -95,3 +95,70 @@ def post_carousel(urls, caption):
     mid = _check(ig(f"{config.IG_USER_ID}/media_publish", {"creation_id": box}), "게시")
     link = ig(f"{mid}?fields=permalink").get("permalink", "")
     return mid, link
+
+
+# ---------- 스레드 ----------
+def th(path, data=None):
+    q = dict(data or {}, access_token=config.THREADS_TOKEN)
+    if data is None:
+        return _req(f"https://{config.THREADS_HOST}/{path}{'&' if '?' in path else '?'}" + urllib.parse.urlencode(q))
+    return _req(f"https://{config.THREADS_HOST}/{path}", q)
+
+
+def _th_wait(cid, tries=20):
+    for _ in range(tries):
+        r = th(f"{cid}?fields=status,error_message")
+        st = r.get("status")
+        if st in ("FINISHED", "PUBLISHED"):
+            return
+        if st in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"스레드 컨테이너 {cid} 상태 {st} {r.get('error_message', '')}")
+        time.sleep(5)
+    raise RuntimeError(f"스레드 컨테이너 {cid} 준비 시간 초과")
+
+
+def post_threads(urls, text):
+    """같은 사진 2장을 스레드 캐러셀로 올린다. 반환 (media_id, permalink). 토큰이 없으면 None."""
+    if not config.THREADS_TOKEN:
+        return None
+    user = config.THREADS_USER_ID
+    kids = []
+    for u in urls:
+        cid = _check(th(f"{user}/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true"}), "스레드 사진 등록")
+        kids.append(cid)
+    for cid in kids:
+        _th_wait(cid)
+    box = _check(th(f"{user}/threads", {"media_type": "CAROUSEL", "children": ",".join(kids), "text": text[:500]}),
+                 "스레드 캐러셀 만들기")
+    _th_wait(box)
+    mid = None
+    for _ in range(4):
+        r = th(f"{user}/threads_publish", {"creation_id": box})
+        if "id" in r:
+            mid = r["id"]
+            break
+        time.sleep(8)
+    if not mid:
+        _check(r, "스레드 게시")
+    link = th(f"{mid}?fields=permalink").get("permalink", "")
+    return mid, link
+
+
+def threads_check():
+    """연결 점검 + 토큰 연장 시도. 반환 (username, 안내문)."""
+    if not config.THREADS_TOKEN:
+        raise RuntimeError("MAEUM_THREADS_ACCESS_TOKEN 이 등록되지 않았습니다.")
+    me = th(f"{config.THREADS_USER_ID}?fields=id,username")
+    if "username" not in me:
+        e = me.get("error", {})
+        raise RuntimeError(f"스레드 연결 실패: {e.get('message', me)} (code {e.get('code', '?')})")
+    r = _req(f"https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token="
+             + urllib.parse.quote(config.THREADS_TOKEN))
+    if r.get("access_token"):
+        days = int(r.get("expires_in", 0)) // 86400
+        note = f"토큰 연장됨 (약 {days}일 유효)"
+        if r["access_token"] != config.THREADS_TOKEN:
+            note += " — 새 토큰이 발급됐어요. Meta 앱에서 토큰을 다시 생성해 MAEUM_THREADS_ACCESS_TOKEN 을 바꿔 두면 안전합니다."
+    else:
+        note = "토큰 연장 안 됨: " + str(r.get("error", {}).get("message", r))
+    return me["username"], note

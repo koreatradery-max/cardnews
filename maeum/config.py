@@ -15,6 +15,12 @@ IG_TOKEN = "".join(os.environ.get("MAEUM_IG_ACCESS_TOKEN", "").split())   # 복�
 # 통합 로그인/Facebook 로그인 토큰(EAA…)은 graph.facebook.com, 인스타그램 로그인 토큰(IG…)은 graph.instagram.com
 IG_HOST = os.environ.get("MAEUM_IG_GRAPH_HOST") or ("graph.facebook.com/v21.0" if IG_TOKEN.startswith("EAA") else "graph.instagram.com")
 
+# 스레드 동시 게시: 토큰을 넣으면 인스타그램 게시 직후 같은 2장을 스레드에도 올린다 (없으면 건너뜀)
+THREADS_TOKEN = "".join(os.environ.get("MAEUM_THREADS_ACCESS_TOKEN", "").split())
+THREADS_USER_ID = os.environ.get("MAEUM_THREADS_USER_ID", "") or "me"
+THREADS_HOST = "graph.threads.net/v1.0"
+THREADS_TAG = "#마음갤러리"   # 스레드는 글 하나에 주제 태그 1개만 인식
+
 # 텔레그램 미리보기: 봇 토큰을 넣으면 사진 2장을 앨범으로, 없으면 기존 Worker 로 링크(미리보기)만 보낸다
 TG_TOKEN = os.environ.get("MAEUM_TG_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("MAEUM_TG_CHAT_ID", "")

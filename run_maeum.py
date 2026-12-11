@@ -1,7 +1,8 @@
 """마음 자막 자동화 실행기.
 
 python run_maeum.py generate        문구·장면·벽 색을 고르고 카드 2장(JPG)을 만든다 → out_maeum/
-python run_maeum.py publish         텔레그램으로 시안을 알린 뒤 인스타그램에 캐러셀로 바로 올린다
+python run_maeum.py publish         텔레그램으로 시안을 알린 뒤 인스타그램(+스레드)에 캐러셀로 바로 올린다
+python run_maeum.py threads         스레드 연결 점검 + 토큰 연장, 결과를 텔레그램으로 알림
 python run_maeum.py prune DIR HOURS 보관 폴더에서 HOURS 시간보다 오래된 이미지를 지운다
 """
 import json, os, random, sys, time, urllib.request
@@ -69,6 +70,19 @@ def caption(item):
     return f"{body}\n\n{item['caption']}\n\n〈{item['title']}〉 · 매일 당신에게 대사 하나 @{config.HANDLE}\n\n{config.HASHTAGS}"
 
 
+def threads_text(item):
+    """스레드는 500자 제한·태그 1개라 짧게: 문구 + 출처 + 캡션 + 태그."""
+    body = "\n".join(item.get("lines") or [item["line1"], item["line2"]])
+    if item.get("attr"):
+        body += f"\n— {item['attr']}"
+    tail = f"\n\n〈{item['title']}〉 · 오늘 당신에게 걸어두는 한 장면\n{config.THREADS_TAG}"
+    mid = f"\n\n{item['caption']}" if item.get("caption") else ""
+    text = body + mid + tail
+    if len(text) > 490:
+        text = body + tail
+    return text[:490]
+
+
 def wait_public(urls, limit=120):
     """raw.githubusercontent 에 올라간 사진이 실제로 열릴 때까지 기다린다 (인스타그램이 가져갈 수 있게)."""
     end = time.time() + limit
@@ -102,7 +116,18 @@ def do_publish():
             publish.tg_preview(item, urls)
             mid, link = publish.post_carousel(urls, caption(item))
             item.update(status="posted", media_id=mid, link=link)
-            publish.tg_text(f"✅ 마음 갤러리 게시 완료 〈{item['title']}〉\n{link}")
+            done = f"✅ 마음 갤러리 게시 완료 〈{item['title']}〉\n인스타그램: {link}"
+            if config.THREADS_TOKEN:              # 스레드는 실패해도 인스타그램 게시는 그대로 둔다
+                try:
+                    tid, tlink = publish.post_threads(urls, threads_text(item))
+                    item.update(threads_id=tid, threads_link=tlink)
+                    done += f"\n스레드: {tlink}"
+                except Exception as e:
+                    item.update(threads_error=str(e)[:300])
+                    hint = "\n스레드 토큰이 만료됐다면 MAEUM_THREADS_ACCESS_TOKEN 을 새로 넣어 주세요." if "190" in str(e) else ""
+                    done += f"\n⚠️ 스레드 게시 실패: {e}{hint}"
+                    print("스레드 실패:", e)
+            publish.tg_text(done)
         except Exception as e:
             failed += 1
             item.update(status="failed", error=str(e)[:300])
@@ -112,7 +137,7 @@ def do_publish():
             except Exception as e2:
                 print("텔레그램 알림 실패:", e2)
             print("업로드 실패:", e)
-        history.append({k: item.get(k) for k in ("id", "at", "kind", "title", "line1", "line2", "attr", "mode", "song", "source", "status", "link")})
+        history.append({k: item.get(k) for k in ("id", "at", "kind", "title", "line1", "line2", "attr", "mode", "song", "source", "status", "link", "threads_link", "threads_error")})
         save_history(history)
     if failed:
         sys.exit(1)
@@ -137,6 +162,16 @@ if __name__ == "__main__":
             open(os.environ["GITHUB_OUTPUT"], "a").write(f"made={'1' if ok else '0'}\n")
     elif cmd == "publish":
         do_publish()
+    elif cmd == "threads":
+        try:
+            name, note = publish.threads_check()
+            msg = f"🧵 마음 갤러리 스레드 연결 정상: @{name}\n{note}"
+        except Exception as e:
+            msg = f"⚠️ 마음 갤러리 스레드 점검 실패: {e}"
+        print(msg)
+        publish.tg_text(msg)
+        if msg.startswith("⚠️"):
+            sys.exit(1)
     elif cmd == "prune":
         prune(sys.argv[2], sys.argv[3])
     else:
