@@ -11,8 +11,9 @@ MEDIA_BASE = os.environ.get("MAEUM_MEDIA_BASE",
                             "https://raw.githubusercontent.com/koreatradery-max/cardnews/maeum-media/")
 
 IG_USER_ID = os.environ.get("MAEUM_IG_USER_ID", "")
-IG_TOKEN = os.environ.get("MAEUM_IG_ACCESS_TOKEN", "")
-IG_HOST = os.environ.get("MAEUM_IG_GRAPH_HOST", "graph.instagram.com")
+IG_TOKEN = "".join(os.environ.get("MAEUM_IG_ACCESS_TOKEN", "").split())   # 복사할 때 섞인 공백·줄바꿈 제거
+# 통합 로그인/Facebook 로그인 토큰(EAA…)은 graph.facebook.com, 인스타그램 로그인 토큰(IG…)은 graph.instagram.com
+IG_HOST = os.environ.get("MAEUM_IG_GRAPH_HOST") or ("graph.facebook.com/v21.0" if IG_TOKEN.startswith("EAA") else "graph.instagram.com")
 
 # 텔레그램 미리보기: 봇 토큰을 넣으면 사진 2장을 앨범으로, 없으면 기존 Worker 로 링크(미리보기)만 보낸다
 TG_TOKEN = os.environ.get("MAEUM_TG_BOT_TOKEN", "")

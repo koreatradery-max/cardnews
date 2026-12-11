@@ -41,6 +41,16 @@ def tg_preview(item, urls):
 
 # ---------- 인스타그램 ----------
 def ig(path, data=None):
+    r = _ig(path, data)
+    msg = str(r.get("error", {}).get("message", "")) if isinstance(r, dict) else ""
+    if "Cannot parse access token" in msg:          # 토큰 종류와 주소가 안 맞으면 다른 주소로 한 번 더
+        config.IG_HOST = "graph.facebook.com/v21.0" if config.IG_HOST.startswith("graph.instagram") else "graph.instagram.com"
+        print("토큰 종류에 맞춰 주소 변경 →", config.IG_HOST)
+        r = _ig(path, data)
+    return r
+
+
+def _ig(path, data=None):
     q = dict(data or {}, access_token=config.IG_TOKEN)
     if data is None:
         return _req(f"https://{config.IG_HOST}/{path}{'&' if '?' in path else '?'}" + urllib.parse.urlencode(q))
