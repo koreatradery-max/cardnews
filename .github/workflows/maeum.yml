@@ -34,7 +34,7 @@ jobs:
       MAEUM_IG_ACCESS_TOKEN: ${{ secrets.MAEUM_IG_ACCESS_TOKEN }}
       MAEUM_TG_BOT_TOKEN: ${{ secrets.MAEUM_TG_BOT_TOKEN }}    # 선택: 넣으면 시안 2장을 앨범으로 보냄
       MAEUM_TG_CHAT_ID: ${{ secrets.MAEUM_TG_CHAT_ID }}        # 선택
-      MAEUM_HANDLE: ${{ vars.MAEUM_HANDLE || 'maeum.gellery' }}  # 새 인스타그램 아이디
+      MAEUM_HANDLE: ${{ vars.MAEUM_HANDLE || 'maeum.gallery' }}  # 새 인스타그램 아이디
       MAEUM_FORCE: ${{ inputs.force && '1' || '' }}
       TZ: Asia/Seoul
     steps:

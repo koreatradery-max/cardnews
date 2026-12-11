@@ -6,7 +6,7 @@ OUT_DIR = os.path.join(ROOT, "out_maeum")
 HISTORY = os.path.join(ROOT, "data", "maeum_history.json")
 TEMPLATES = os.path.join(ROOT, "maeum", "templates")
 
-HANDLE = os.environ.get("MAEUM_HANDLE", "maeum.gellery").lstrip("@")      # 새 인스타그램 아이디 (저장소 변수)
+HANDLE = os.environ.get("MAEUM_HANDLE", "maeum.gallery").lstrip("@")      # 새 인스타그램 아이디 (저장소 변수)
 MEDIA_BASE = os.environ.get("MAEUM_MEDIA_BASE",
                             "https://raw.githubusercontent.com/koreatradery-max/cardnews/maeum-media/")
 
