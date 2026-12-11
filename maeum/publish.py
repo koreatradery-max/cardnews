@@ -156,9 +156,7 @@ def threads_check():
              + urllib.parse.quote(config.THREADS_TOKEN))
     if r.get("access_token"):
         days = int(r.get("expires_in", 0)) // 86400
-        note = f"토큰 연장됨 (약 {days}일 유효)"
-        if r["access_token"] != config.THREADS_TOKEN:
-            note += " — 새 토큰이 발급됐어요. Meta 앱에서 토큰을 다시 생성해 MAEUM_THREADS_ACCESS_TOKEN 을 바꿔 두면 안전합니다."
+        note = f"토큰 정상 (약 {days}일 유효)"
     else:
         note = "토큰 연장 안 됨: " + str(r.get("error", {}).get("message", r))
     return me["username"], note
