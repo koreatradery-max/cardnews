@@ -101,18 +101,18 @@ def from_bank(history, rnd, slot="저녁", kind="힘이 되는 글"):
     return _item([l1, l2], title, cap, kind, "bank")
 
 
-def from_sayings(history, rnd):
-    from .sayings import SAYINGS
+def from_sayings(history, rnd, kind="명언"):
+    from .sayings import SAYINGS, DRAMA
+    src = DRAMA if kind == "드라마 대사" else SAYINGS
     used = recent(history)
-    pool = [x for x in SAYINGS if x[2] not in used] or list(SAYINGS)
+    pool = [x for x in src if x[2] not in used] or list(src)
     lines, attr, title, cap = rnd.choice(pool)
-    return _item(lines, title, cap, "명언", "sayings", attr)
+    return _item(lines, title, cap, kind, "drama" if kind == "드라마 대사" else "sayings", attr)
 
 
-# 매 편마다 섞는 글 종류 (명언은 출처가 확실한 목록에서만, 나머지는 새로 창작)
+# 매 편마다 섞는 글 종류 (명언·드라마 대사는 출처를 확인한 목록에서만, 나머지는 새로 창작)
 KINDS = {
-    "드라마 대사": (3, "많은 사람이 울컥했던 인기 드라마의 명장면처럼, 한 인물이 지친 사람에게 직접 건네는 감동적인 대사 한 마디. "
-                     "반말이나 다정한 존댓말의 말하는 투로, 장면이 떠오르게."),
+    "드라마 대사": (3, ""),
     "명언": (3, ""),
     "감동의 글": (2, "읽는 순간 마음이 뭉클해지는 짧은 글. 가족·친구·나 자신을 떠올리게 하는 따뜻한 문장."),
     "힘이 되는 글": (2, "지친 하루 끝에 다시 힘을 내게 하는 담백한 응원 한마디."),
@@ -159,8 +159,8 @@ def choose_kind(history, rnd):
 def pick(history, rnd, slot="저녁"):
     """매번 글 종류를 랜덤으로 섞어 1편을 고른다. 명언은 목록에서, 나머지는 Gemini 로 새로 쓰고 실패하면 문구 모음."""
     kind = choose_kind(history, rnd)
-    if kind == "명언":
-        return from_sayings(history, rnd)
+    if kind in ("명언", "드라마 대사"):          # 실제 명언·드라마 대사는 확인된 목록에서만 (출처 표기)
+        return from_sayings(history, rnd, kind)
     try:
         from cardnews import write
         used = [f"{h.get('line1', '')} / {h.get('line2', '')} ({h.get('title', '')})" for h in history[-60:]]
