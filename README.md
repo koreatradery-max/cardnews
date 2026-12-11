@@ -62,7 +62,7 @@
 
 ---
 
-# 마음 앨범(@maeum.album) 위로 카드뉴스 자동화
+# 마음 갤러리(@maeum.gellery) 위로 카드뉴스 자동화
 
 하루 3번(아침 07:47 · 점심 11:47 · 저녁 18:47, 한국 시간) 문구·장면·벽 색을 직접 골라 카드 2장(1장 액자 메인 + 2장 팔로우)을 만들고, 텔레그램으로 시안을 알린 뒤 **승인 없이 바로** 인스타그램에 캐러셀로 올립니다.
 
@@ -76,7 +76,7 @@
 |---|---|---|
 | Secret | `MAEUM_IG_USER_ID` | 새 인스타그램 계정의 사용자 ID (숫자) |
 | Secret | `MAEUM_IG_ACCESS_TOKEN` | 새 계정의 장기 액세스 토큰 (`instagram_business_basic`, `instagram_business_content_publish`) — 60일마다 갱신 |
-| Variable | `MAEUM_HANDLE` | 새 계정 아이디 (기본 `maeum.album`, @ 없이) — 2장에 표시됨 |
+| Variable | `MAEUM_HANDLE` | 새 계정 아이디 (기본 `maeum.gellery`, @ 없이) — 2장에 표시됨 |
 | Secret (선택) | `MAEUM_TG_BOT_TOKEN`, `MAEUM_TG_CHAT_ID` | 넣으면 시안 2장을 사진 앨범으로 받음. 없으면 기존 Worker 로 사진 링크가 옴 |
 
 인스타그램 키 두 개가 등록되기 전에는 예약 실행이 아무 일도 하지 않고 끝납니다. 첫 테스트: Actions → "마음 자막 자동화" → Run workflow.
