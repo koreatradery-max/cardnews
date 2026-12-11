@@ -6,7 +6,7 @@ OUT_DIR = os.path.join(ROOT, "out_maeum")
 HISTORY = os.path.join(ROOT, "data", "maeum_history.json")
 TEMPLATES = os.path.join(ROOT, "maeum", "templates")
 
-HANDLE = os.environ.get("MAEUM_HANDLE", "maeum.jamak").lstrip("@")      # 새 인스타그램 아이디 (저장소 변수)
+HANDLE = os.environ.get("MAEUM_HANDLE", "maeum.album").lstrip("@")      # 새 인스타그램 아이디 (저장소 변수)
 MEDIA_BASE = os.environ.get("MAEUM_MEDIA_BASE",
                             "https://raw.githubusercontent.com/koreatradery-max/cardnews/maeum-media/")
 
@@ -22,7 +22,7 @@ REPEAT_DAYS = 45            # 이 기간 안에 쓴 문구·작품명은 다시 
 MIN_GAP_HOURS = 2           # 직전 게시 후 이 시간이 안 지났으면 건너뜀 (예약·수동 실행 겹침 방지)
 MAX_LINE = 16               # 자막 한 줄 최대 글자 수 (58px 기준 액자 폭에 맞춤)
 
-HASHTAGS = "#위로 #위로글귀 #오늘의문장 #감성글귀 #힘내요 #수고했어오늘도 #마음자막"
+HASHTAGS = "#위로 #위로글귀 #오늘의문장 #감성글귀 #힘내요 #수고했어오늘도 #마음앨범"
 
 # 1장 액자 바깥 벽 색: 그날 장면 색감에 맞춘다
 WALLS = {
