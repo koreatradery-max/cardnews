@@ -1,0 +1,98 @@
+name: 마음 자막 자동화
+
+on:
+  # 하루 3편 (한국 시간 07:47 · 17:47 · 21:47 → 정각 혼잡을 피해 조금 앞당김)
+  # 한국 시간 = UTC+9
+  schedule:
+    - cron: '47 22 * * *'   # 07:47
+    - cron: '47 8 * * *'    # 17:47
+    - cron: '47 12 * * *'   # 21:47
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '직전 게시 후 2시간이 안 지났어도 실행'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maeum
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}            # 기존 키 재사용 (없으면 문구 모음에서 고름)
+      CARDNEWS_KEY: ${{ secrets.CARDNEWS_KEY }}                # 텔레그램 봇 토큰이 없을 때 기존 Worker 로 알림
+      CARDNEWS_WORKER_URL: ${{ vars.CARDNEWS_WORKER_URL || 'https://tg-login.korea-trader-y.workers.dev' }}
+      CARDNEWS_MODEL: ${{ vars.CARDNEWS_MODEL }}
+      MAEUM_IG_USER_ID: ${{ secrets.MAEUM_IG_USER_ID }}
+      MAEUM_IG_ACCESS_TOKEN: ${{ secrets.MAEUM_IG_ACCESS_TOKEN }}
+      MAEUM_TG_BOT_TOKEN: ${{ secrets.MAEUM_TG_BOT_TOKEN }}    # 선택: 넣으면 시안 2장을 앨범으로 보냄
+      MAEUM_TG_CHAT_ID: ${{ secrets.MAEUM_TG_CHAT_ID }}        # 선택
+      MAEUM_HANDLE: ${{ vars.MAEUM_HANDLE || 'maeum.jamak' }}  # 새 인스타그램 아이디
+      MAEUM_FORCE: ${{ inputs.force && '1' || '' }}
+      TZ: Asia/Seoul
+    steps:
+      - name: 키 확인 (인스타그램 키 등록 전이면 조용히 종료)
+        id: keys
+        run: |
+          if [ -n "$MAEUM_IG_USER_ID" ] && [ -n "$MAEUM_IG_ACCESS_TOKEN" ]; then
+            echo "ready=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::MAEUM_IG_USER_ID / MAEUM_IG_ACCESS_TOKEN 이 아직 등록되지 않아 실행하지 않았습니다."
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.keys.outputs.ready == '1'
+      - uses: actions/setup-python@v6
+        if: steps.keys.outputs.ready == '1'
+        with:
+          python-version: '3.12'
+      - name: 크롬(카드 촬영용) 설치
+        if: steps.keys.outputs.ready == '1'
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null || true
+
+      - name: 문구·장면·벽 색 고르고 카드 2장 만들기
+        id: gen
+        if: steps.keys.outputs.ready == '1'
+        run: python run_maeum.py generate
+
+      - name: 이미지 보관 브랜치(maeum-media) 갱신 — 최근 7일치만 유지
+        if: steps.gen.outputs.made == '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p _mm
+          if git fetch -q --depth=1 origin maeum-media 2>/dev/null; then git archive FETCH_HEAD | tar -x -C _mm; fi
+          python run_maeum.py prune _mm 168
+          cp out_maeum/*.jpg _mm/
+          cd _mm
+          git init -q -b maeum-media
+          git config user.name "maeum-bot"
+          git config user.email "maeum-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "maeum media $(date +%F\ %R)" --allow-empty
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" maeum-media
+          sleep 10
+
+      - name: 텔레그램 시안 알림 → 인스타그램 자동 업로드
+        if: steps.gen.outputs.made == '1'
+        run: python run_maeum.py publish
+
+      - name: 게시 기록 저장 (문구 중복 방지용)
+        if: always() && steps.gen.outputs.made == '1'
+        run: |
+          git config user.name "maeum-bot"
+          git config user.email "maeum-bot@users.noreply.github.com"
+          git add data/maeum_history.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "maeum: history $(date +%F\ %R)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

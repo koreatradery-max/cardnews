@@ -59,3 +59,24 @@
 - 사진은 같은 이슈를 다룬 기사들의 대표 이미지에서 가져오며, 본문 끝에 `📸 출처` 를 붙입니다. 출처를 적어도 저작권·초상권 문제가 될 수 있으니 승인 전에 사진을 확인하세요.
 - 쓸 수 있는 사진이 없으면 글자만 있는 기본 배경으로 만듭니다.
 - 글꼴은 Pretendard (SIL Open Font License) 입니다.
+
+---
+
+# 마음 자막(@maeum.jamak) 위로 카드뉴스 자동화
+
+하루 3번(한국 시간 07:47 · 17:47 · 21:47) 문구·장면·벽 색을 직접 골라 카드 2장(1장 액자 메인 + 2장 팔로우)을 만들고, 텔레그램으로 시안을 알린 뒤 **승인 없이 바로** 인스타그램에 캐러셀로 올립니다.
+
+- 문구: Gemini(기존 `GEMINI_API_KEY`)로 매번 새로 지은 2줄 문구 + 작품명 + 캡션. 실패하면 `maeum/quotes.py` 문구 모음에서 고름. 45일 안에 쓴 문구·작품명은 다시 안 씀 (`data/maeum_history.json`)
+- 장면: 비 오는 밤 창밖 보케를 매번 새로 그림. 색감(따뜻/차가움/중간)에 맞춰 1장 벽 색을 와인 브라운 / 미드나잇 블루 / 갤러리 차콜 중 자동 선택 (직전 회차와 다른 색감)
+- 디자인 원본: `maeum/templates/card1.html`, `card2.html`
+- 이미지는 `maeum-media` 브랜치에 7일치 보관 (인스타그램이 가져가는 주소)
+
+## 설정 (한 번만)
+| 종류 | 이름 | 값 |
+|---|---|---|
+| Secret | `MAEUM_IG_USER_ID` | 새 인스타그램 계정의 사용자 ID (숫자) |
+| Secret | `MAEUM_IG_ACCESS_TOKEN` | 새 계정의 장기 액세스 토큰 (`instagram_business_basic`, `instagram_business_content_publish`) — 60일마다 갱신 |
+| Variable | `MAEUM_HANDLE` | 새 계정 아이디 (예: `maeum.jamak`, @ 없이) — 2장에 표시됨 |
+| Secret (선택) | `MAEUM_TG_BOT_TOKEN`, `MAEUM_TG_CHAT_ID` | 넣으면 시안 2장을 사진 앨범으로 받음. 없으면 기존 Worker 로 사진 링크가 옴 |
+
+인스타그램 키 두 개가 등록되기 전에는 예약 실행이 아무 일도 하지 않고 끝납니다. 첫 테스트: Actions → "마음 자막 자동화" → Run workflow.

@@ -3,3 +3,5 @@ _media/
 __pycache__/
 *.pyc
 .env
+out_maeum/
+_mm/
