@@ -26,8 +26,12 @@ def tg_text(text):
 
 
 def tg_preview(item, urls):
-    head = f"🎬 마음 자막 시안 · {item['date']} {item['slot']}\n〈{item['title']}〉 · 벽 {config.WALLS[item['mode']][0]}\n\n" \
-           f"{item['line1']}\n{item['line2']}\n\n곧 인스타그램에 자동으로 올라갑니다."
+    head = f"🎬 마음 갤러리 시안 · {item['date']} {item['slot']}\n〈{item['title']}〉 · 벽 {config.WALLS[item['mode']][0]}\n\n" \
+           f"{item['line1']}\n{item['line2']}\n\n"
+    if item.get("song"):
+        from . import songs
+        head += f"🎵 추천 노래: {item['song']}\n{songs.link(item['song'])}\n\n"
+    head += "곧 인스타그램에 자동으로 올라갑니다."
     if config.TG_TOKEN and config.TG_CHAT:
         media = [{"type": "photo", "media": u} for u in urls]
         media[0]["caption"] = head

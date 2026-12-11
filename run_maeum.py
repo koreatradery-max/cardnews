@@ -7,7 +7,7 @@ python run_maeum.py prune DIR HOURS 보관 폴더에서 HOURS 시간보다 오�
 import json, os, random, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-from maeum import config, publish, quotes, render, scene
+from maeum import config, publish, quotes, render, scene, songs
 
 KST = timezone(timedelta(hours=9))
 PENDING = os.path.join(config.OUT_DIR, "pending.json")
@@ -49,7 +49,7 @@ def generate(chrome=None, count=1):
         item = quotes.pick(seen, rnd, slot_name(now.hour))
         sid = now.strftime("%Y%m%d-%H%M") + "abcde"[i]
         item.update(mode=mode, date=now.strftime("%Y.%m.%d"), slot=slot_name(now.hour),
-                    id=sid, at=(now + timedelta(seconds=i)).isoformat(timespec="seconds"))
+                    song=songs.pick(slot_name(now.hour), seen, rnd), id=sid, at=(now + timedelta(seconds=i)).isoformat(timespec="seconds"))
         svg = scene.make(mode, rnd.randrange(1 << 30))
         files = [f"{sid}-1.jpg", f"{sid}-2.jpg"]
         render.shoot(render.cards(item, svg), [os.path.join(config.OUT_DIR, f) for f in files], chrome=chrome)
@@ -109,7 +109,7 @@ def do_publish():
             except Exception as e2:
                 print("텔레그램 알림 실패:", e2)
             print("업로드 실패:", e)
-        history.append({k: item.get(k) for k in ("id", "at", "title", "line1", "line2", "mode", "source", "status", "link")})
+        history.append({k: item.get(k) for k in ("id", "at", "title", "line1", "line2", "mode", "song", "source", "status", "link")})
         save_history(history)
     if failed:
         sys.exit(1)
