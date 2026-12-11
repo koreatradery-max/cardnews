@@ -28,7 +28,7 @@ def save_history(items):
 
 
 def slot_name(hour):
-    return "아침" if hour < 12 else ("저녁" if hour < 20 else "밤")
+    return "아침" if hour < 11 else ("점심" if hour < 16 else "저녁")
 
 
 def generate(chrome=None):
@@ -43,7 +43,7 @@ def generate(chrome=None):
     rnd = random.Random(now.timestamp())
     modes = [m for m in config.WALLS if m != last.get("mode")]
     mode = rnd.choice(modes)
-    item = quotes.pick(history, rnd)
+    item = quotes.pick(history, rnd, slot_name(now.hour))
     item.update(mode=mode, date=now.strftime("%Y.%m.%d"), slot=slot_name(now.hour),
                 id=now.strftime("%Y%m%d-%H%M"), at=now.isoformat(timespec="seconds"))
     svg = scene.make(mode, rnd.randrange(1 << 30))
