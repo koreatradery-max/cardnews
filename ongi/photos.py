@@ -62,8 +62,8 @@ def _sheet(imgs):
 
 PICK_SYS = """인스타그램 감동 소식 카드뉴스의 배경 사진을 고른다. 사진들은 왼쪽부터 0번, 1번… 순서로 한 장에 붙어 있다.
 소식 내용과 분위기가 가장 잘 맞고, 실제로 찍은 자연스러운 장면 사진을 고른다.
-제외: 글자·문서·지폐·지도·로고가 중심인 사진, 콜라주, 흐릿하거나 어색하게 잘린 사진, 소식과 무관한 사진, 사람이 특정 인물로 오해될 만큼 얼굴이 크게 나온 사진.
-JSON만: {"best": 번호 또는 -1, "why": "짧게"}"""
+반드시 제외: 글자(상표·포장 문구·간판·현수막)가 눈에 띄는 사진, 상품 진열·박스 더미 사진, 문서·지폐·지도·로고 사진, 콜라주, 흐릿하거나 어색하게 잘린 사진, 소식과 무관한 사진, 사람이 특정 인물로 오해될 만큼 얼굴이 크게 나온 사진.
+맞는 사진이 없으면 -1. JSON만: {"best": 번호 또는 -1, "why": "짧게"}"""
 
 
 def find(d, item, article_images, log=print):
@@ -77,7 +77,7 @@ def find(d, item, article_images, log=print):
             except Exception:
                 pass
     cands = []
-    for q in (d.get("photo_queries") or [])[:3] + ["warm sunlight street people", "city street evening"]:
+    for q in (d.get("photo_queries") or [])[:3]:
         try:
             cands += commons(q)
         except Exception as e:
@@ -109,6 +109,9 @@ def find(d, item, article_images, log=print):
     except Exception as e:
         log(f"   사진 선택 판정 실패 → 첫 사진 ({e})")
     if best < 0 or best >= len(loaded):
+        if not d.get("_retry"):
+            log("   맞는 사진 없음 → 분위기 사진으로 다시 찾기")
+            return find(dict(d, _retry=1, photo_queries=["warm sunlight window people", "Seoul street evening people", "hands holding together"]), item, [], log)
         best = 0
     c, im = loaded[best]
     return {"img": im, "credit": c["credit"], "kind": "free", "page": c["page"]}
