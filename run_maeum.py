@@ -31,7 +31,8 @@ def slot_name(hour):
     return "아침" if hour < 11 else ("점심" if hour < 16 else "저녁")
 
 
-def generate(chrome=None):
+def generate(chrome=None, count=1):
+    """count 편을 한 번에 만든다. 결과는 pending.json 에 목록으로 저장."""
     now = datetime.now(KST)
     history = load_history()
     last = history[-1] if history else {}
@@ -41,18 +42,23 @@ def generate(chrome=None):
             print(f"직전 게시 후 {gap} 밖에 안 지나 건너뜁니다.")
             return False
     rnd = random.Random(now.timestamp())
-    modes = [m for m in config.WALLS if m != last.get("mode")]
-    mode = rnd.choice(modes)
-    item = quotes.pick(history, rnd, slot_name(now.hour))
-    item.update(mode=mode, date=now.strftime("%Y.%m.%d"), slot=slot_name(now.hour),
-                id=now.strftime("%Y%m%d-%H%M"), at=now.isoformat(timespec="seconds"))
-    svg = scene.make(mode, rnd.randrange(1 << 30))
     os.makedirs(config.OUT_DIR, exist_ok=True)
-    files = [f"{item['id']}-1.jpg", f"{item['id']}-2.jpg"]
-    render.shoot(render.cards(item, svg), [os.path.join(config.OUT_DIR, f) for f in files], chrome=chrome)
-    item["files"] = files
-    json.dump(item, open(PENDING, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("만듦:", item["title"], "|", item["line1"], "/", item["line2"], "|", config.WALLS[mode][0], "|", item["source"])
+    seen, items, prev_mode = list(history), [], last.get("mode")
+    for i in range(max(1, min(int(count), 5))):
+        mode = rnd.choice([m for m in config.WALLS if m != prev_mode])
+        item = quotes.pick(seen, rnd, slot_name(now.hour))
+        sid = now.strftime("%Y%m%d-%H%M") + "abcde"[i]
+        item.update(mode=mode, date=now.strftime("%Y.%m.%d"), slot=slot_name(now.hour),
+                    id=sid, at=(now + timedelta(seconds=i)).isoformat(timespec="seconds"))
+        svg = scene.make(mode, rnd.randrange(1 << 30))
+        files = [f"{sid}-1.jpg", f"{sid}-2.jpg"]
+        render.shoot(render.cards(item, svg), [os.path.join(config.OUT_DIR, f) for f in files], chrome=chrome)
+        item["files"] = files
+        items.append(item)
+        seen.append(item)
+        prev_mode = mode
+        print("만듦:", item["title"], "|", item["line1"], "/", item["line2"], "|", config.WALLS[mode][0], "|", item["source"])
+    json.dump(items, open(PENDING, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return True
 
 
@@ -80,26 +86,32 @@ def do_publish():
     if not os.path.exists(PENDING):
         print("올릴 세트가 없습니다.")
         return
-    item = json.load(open(PENDING, encoding="utf-8"))
-    urls = [config.MEDIA_BASE + f for f in item["files"]]
-    history = load_history()
-    try:
-        wait_public(urls)
-        publish.tg_preview(item, urls)
-        mid, link = publish.post_carousel(urls, caption(item))
-        item.update(status="posted", media_id=mid, link=link)
-        publish.tg_text(f"✅ 마음 자막 게시 완료 〈{item['title']}〉\n{link}")
-    except Exception as e:
-        item.update(status="failed", error=str(e)[:300])
-        hint = "\n인스타그램 토큰이 만료됐어요. MAEUM_IG_ACCESS_TOKEN 을 새로 넣어 주세요." if "code 190" in str(e) else ""
+    items = json.load(open(PENDING, encoding="utf-8"))
+    if isinstance(items, dict):
+        items = [items]
+    history, failed = load_history(), 0
+    for n, item in enumerate(items):
+        if n:
+            time.sleep(20)          # 연속 게시 간격
+        urls = [config.MEDIA_BASE + f for f in item["files"]]
         try:
-            publish.tg_text(f"⚠️ 마음 자막 업로드 실패 〈{item['title']}〉\n{e}{hint}")
-        except Exception as e2:
-            print("텔레그램 알림 실패:", e2)
-        print("업로드 실패:", e)
-    history.append({k: item.get(k) for k in ("id", "at", "title", "line1", "line2", "mode", "source", "status", "link")})
-    save_history(history)
-    if item["status"] != "posted":
+            wait_public(urls)
+            publish.tg_preview(item, urls)
+            mid, link = publish.post_carousel(urls, caption(item))
+            item.update(status="posted", media_id=mid, link=link)
+            publish.tg_text(f"✅ 마음 갤러리 게시 완료 〈{item['title']}〉\n{link}")
+        except Exception as e:
+            failed += 1
+            item.update(status="failed", error=str(e)[:300])
+            hint = "\n인스타그램 토큰이 만료됐어요. MAEUM_IG_ACCESS_TOKEN 을 새로 넣어 주세요." if "code 190" in str(e) else ""
+            try:
+                publish.tg_text(f"⚠️ 마음 갤러리 업로드 실패 〈{item['title']}〉\n{e}{hint}")
+            except Exception as e2:
+                print("텔레그램 알림 실패:", e2)
+            print("업로드 실패:", e)
+        history.append({k: item.get(k) for k in ("id", "at", "title", "line1", "line2", "mode", "source", "status", "link")})
+        save_history(history)
+    if failed:
         sys.exit(1)
 
 
@@ -117,7 +129,7 @@ def prune(folder, hours):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "generate":
-        ok = generate(chrome=os.environ.get("MAEUM_CHROME") or None)
+        ok = generate(chrome=os.environ.get("MAEUM_CHROME") or None, count=os.environ.get("MAEUM_COUNT") or 1)
         if os.environ.get("GITHUB_OUTPUT"):
             open(os.environ["GITHUB_OUTPUT"], "a").write(f"made={'1' if ok else '0'}\n")
     elif cmd == "publish":

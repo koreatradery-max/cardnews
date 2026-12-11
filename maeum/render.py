@@ -1,5 +1,5 @@
 """카드 2장(1장 메인 액자 + 2장 팔로우)을 확정 디자인 그대로 HTML 로 채우고, 크롬으로 찍어 JPG 로 저장한다."""
-import html, os
+import base64, html, os
 from . import config
 
 
@@ -11,16 +11,24 @@ def fill(name, values):
     return s
 
 
+def avatar():
+    raw = open(os.path.join(config.ROOT, "maeum", "assets", "profile.jpg"), "rb").read()
+    return "data:image/jpeg;base64," + base64.b64encode(raw).decode()
+
+
 def cards(item, scene_svg):
     esc = html.escape
+    longest = max(len(item["line1"]), len(item["line2"]))
+    qsize = "64" if longest <= 14 else "60"     # 자막 글씨: 기본 64px, 긴 줄은 60px
     one = fill("card1.html", {
         "SCENE": scene_svg,
         "WALL": config.WALLS[item["mode"]][1],
         "QUOTE": f'{esc(item["line1"])}<br>{esc(item["line2"])}',
         "TITLE": esc(item["title"]),
         "DATE": item["date"],
+        "QSIZE": qsize,
     })
-    two = fill("card2.html", {"SCENE": scene_svg, "HANDLE": esc(config.HANDLE)})
+    two = fill("card2.html", {"SCENE": scene_svg, "HANDLE": esc(config.HANDLE), "AVATAR": avatar()})
     return one, two
 
 
