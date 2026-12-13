@@ -133,5 +133,21 @@
   "link": "https://www.instagram.com/p/Dg4mHk4DA7C/",
   "threads_link": "https://www.threads.com/@maeum.gallery/post/Dg4mJv7FcCW",
   "threads_error": null
+ },
+ {
+  "id": "20261214-0142a",
+  "at": "2026-12-14T01:42:08+09:00",
+  "kind": "감동의 글",
+  "title": "새로운 아침",
+  "line1": "두려워하지 마",
+  "line2": "오늘을 안아줄게",
+  "attr": "",
+  "mode": "neutral",
+  "song": "잔나비 - 주저하는 연인들을 위해",
+  "source": "gemini",
+  "status": "posted",
+  "link": "https://www.instagram.com/p/Dg5VWfWF57m/",
+  "threads_link": null,
+  "threads_error": "스레드 캐러셀 만들기 실패: Invalid parameter (code 100)"
  }
 ]
