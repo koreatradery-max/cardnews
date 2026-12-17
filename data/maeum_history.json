@@ -325,5 +325,21 @@
   "link": "https://www.instagram.com/p/DhCJkCNlTYK/",
   "threads_link": "https://www.threads.com/@maeum.gallery/post/DhCJmhkjiT2",
   "threads_error": null
+ },
+ {
+  "id": "20261217-1755a",
+  "at": "2026-12-17T17:55:13+09:00",
+  "kind": "명언",
+  "title": "나는 법",
+  "line1": "언젠가 날고 싶은 사람은",
+  "line2": "먼저 서고 걷고 달리는 법부터 배워야 한다",
+  "attr": "니체 · 『차라투스트라는 이렇게 말했다』",
+  "mode": "neutral",
+  "song": "한동근 - 그대라는 사치",
+  "source": "sayings",
+  "status": "posted",
+  "link": "https://www.instagram.com/p/DhCzGkOkVaQ/",
+  "threads_link": null,
+  "threads_error": "스레드 캐러셀 만들기 실패: Invalid parameter (code 100)"
  }
 ]
