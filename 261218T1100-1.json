@@ -1,0 +1,39 @@
+{
+ "id": "261218T1100-1",
+ "category": "정치·사회",
+ "topic": "국민의힘 정당 지지도가 33%를 기록하며 더불어민주당을 제치고 이재명 정부 출범 후 첫 역전을 기록했다.",
+ "headline": [
+  "국민의힘 33%",
+  "민주당 32%로",
+  "첫 수치상 역전"
+ ],
+ "caption": "정당 지지도 첫 역전\n\n한국갤럽 여론조사에서 국민의힘 33%, 더불어민주당 32%로 집계됐습니다.\n\n이재명 정부 출범 이후 오차범위 내에서 국민의힘 지지도가 민주당보다 높게 나타난 것은 처음입니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261218T1100-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261218T1100-1_1.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261218056500001",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008899155&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "SBS 뉴스",
+   "news.sbs.co.kr",
+   "미디어인뉴스",
+   "연합뉴스",
+   "재경일보",
+   "창업일보"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 정치·사회\n검증: 언론사 6곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

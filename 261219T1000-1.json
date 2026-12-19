@@ -1,0 +1,39 @@
+{
+ "id": "261219T1000-1",
+ "category": "정치·사회",
+ "topic": "이재명 대통령이 지방 이전 논란을 빚은 한국은행을 향해 국가 정책 협조를 당부했다",
+ "headline": [
+  "한국은행 지방 이전",
+  "이재명 대통령 협조 당부"
+ ],
+ "caption": "한국은행 본점 지방 이전 반발\n\n이재명 대통령은 한국은행 임직원들이 본점 지방 이전에 반발하는 것과 관련해 국가 백년지대계를 위해 불가피하다고 밝혔습니다.\n\n이어 아쉽고 불편하겠지만 국민을 위한 국가 정책에 협조하길 바란다고 당부했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261219T1000-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261219T1000-1_1.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261218171800002",
+  "https://www.yna.co.kr/view/AKR20261219005200001",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008900378&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "MBC 뉴스",
+   "SBS 뉴스",
+   "서울경제",
+   "아시아경제",
+   "연합뉴스",
+   "이데일리"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 정치·사회\n검증: 언론사 6곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}
