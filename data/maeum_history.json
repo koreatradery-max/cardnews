@@ -517,5 +517,21 @@
   "link": "https://www.instagram.com/p/DhMUC_9j8M8/",
   "threads_link": "https://www.threads.com/@maeum.gallery/post/DhMUGlmmaEV",
   "threads_error": null
+ },
+ {
+  "id": "20261221-1844a",
+  "at": "2026-12-21T18:44:04+09:00",
+  "kind": "드라마 대사",
+  "title": "모든 날",
+  "line1": "날이 좋아서, 날이 좋지 않아서",
+  "line2": "날이 적당해서. 모든 날이 좋았다",
+  "attr": "tvN 〈도깨비〉",
+  "mode": "cool",
+  "song": "아이유 - 무릎",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
