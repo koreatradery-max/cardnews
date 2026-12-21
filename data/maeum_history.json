@@ -533,5 +533,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261222-0429a",
+  "at": "2026-12-22T04:29:20+09:00",
+  "kind": "명언",
+  "title": "쉬게 하리라",
+  "line1": "무거운 짐 진 사람들아,",
+  "line2": "모두 내게로 오라. 너희를 쉬게 하리라",
+  "attr": "예수 · 마태복음 11:28",
+  "mode": "neutral",
+  "song": "10CM - 폰서트",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
