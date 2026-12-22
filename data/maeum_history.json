@@ -581,5 +581,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261223-0216a",
+  "at": "2026-12-23T02:16:02+09:00",
+  "kind": "드라마 대사",
+  "title": "위로",
+  "line1": "사람이 사람한테",
+  "line2": "해줄 수 있는 건 용서가 아니라 위로야",
+  "attr": "SBS 〈그 겨울, 바람이 분다〉",
+  "mode": "neutral",
+  "song": "잔나비 - 주저하는 연인들을 위해",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
