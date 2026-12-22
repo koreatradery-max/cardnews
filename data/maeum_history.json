@@ -549,5 +549,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261222-1233a",
+  "at": "2026-12-22T12:33:21+09:00",
+  "kind": "드라마 대사",
+  "title": "기다리는 마음",
+  "line1": "기다릴 사람이 있다는 게",
+  "line2": "생각보다 괜찮더라고요",
+  "attr": "KBS2 〈태양의 후예〉",
+  "mode": "cool",
+  "song": "AKMU - 오랜 날 오랜 밤",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
