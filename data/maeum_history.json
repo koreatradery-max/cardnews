@@ -661,5 +661,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261224-1826a",
+  "at": "2026-12-24T18:26:58+09:00",
+  "kind": "힘이 되는 글",
+  "title": "저녁 식탁",
+  "line1": "아쉬운 맘 접고서",
+  "line2": "오늘을 닫아볼래",
+  "attr": "",
+  "mode": "cool",
+  "song": "이소라 - 바람이 분다",
+  "source": "gemini",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
