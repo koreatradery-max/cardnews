@@ -645,5 +645,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261224-1156a",
+  "at": "2026-12-24T11:56:51+09:00",
+  "kind": "명언",
+  "title": "미움이 그치는 곳",
+  "line1": "미움은 미움으로",
+  "line2": "결코 그치지 않는다. 미워하지 않을 때 그친다",
+  "attr": "부처 · 『법구경』",
+  "mode": "neutral",
+  "song": "아이유 - 너랑 나",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
