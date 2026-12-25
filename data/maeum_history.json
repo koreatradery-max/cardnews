@@ -693,5 +693,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261225-1147a",
+  "at": "2026-12-25T11:47:31+09:00",
+  "kind": "명언",
+  "title": "더 강하게",
+  "line1": "나를 죽이지 못하는 것은",
+  "line2": "나를 더 강하게 만든다",
+  "attr": "니체 · 『우상의 황혼』",
+  "mode": "cool",
+  "song": "옥상달빛 - 수고했어, 오늘도",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
