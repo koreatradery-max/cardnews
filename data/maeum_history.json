@@ -709,5 +709,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261225-1833a",
+  "at": "2026-12-25T18:33:04+09:00",
+  "kind": "드라마 대사",
+  "title": "코스모스",
+  "line1": "넌 코스모스야. 아직 봄이잖아",
+  "line2": "천천히 기다리면 가을에 가장 이쁘게 필거야",
+  "attr": "tvN 〈스타트업〉",
+  "mode": "neutral",
+  "song": "정승환 - 눈사람",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
