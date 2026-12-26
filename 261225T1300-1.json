@@ -1,0 +1,37 @@
+{
+ "id": "261225T1300-1",
+ "category": "연예",
+ "topic": "서태지가 12년 만에 앨범 공백 속에서 부모를 돌보는 근황을 고백하며 팬들에게 미안함을 전했다",
+ "headline": [
+  "오래 기다리게",
+  "해서 진심으로",
+  "미안하다"
+ ],
+ "caption": "서태지 12년 공백기 고백\n\n가수 서태지가 12년째 이어지는 앨범 공백과 관련해 부모를 돌보기 위한 잠정적 휴식기를 갖고 있다고 밝혔습니다.\n\n수년 전부터 기억력이 쇠퇴한 부모를 곁에서 상시 돌보고 있으며, 은퇴는 아니라고 선을 그었습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261225T1300-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261225T1300-1_1.jpg",
+   "credit": "한겨레"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261224163300005",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909149&plink=RSSLINK&cooper=RSSREADER",
+  "https://www.hani.co.kr/arti/culture/music/1293669.html"
+ ],
+ "verify": {
+  "publishers": [
+   "SBS 뉴스",
+   "연합뉴스",
+   "한겨레"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 연예\n검증: 언론사 3곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}
