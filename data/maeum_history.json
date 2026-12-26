@@ -773,5 +773,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261227-0055a",
+  "at": "2026-12-27T00:55:39+09:00",
+  "kind": "명언",
+  "title": "외롭지 않은 사람",
+  "line1": "덕이 있는 사람은",
+  "line2": "외롭지 않다. 반드시 이웃이 있다.",
+  "attr": "공자 · 『논어』",
+  "mode": "warm",
+  "song": "크러쉬 - Beautiful",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
