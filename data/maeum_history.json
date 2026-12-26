@@ -757,5 +757,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261226-1807a",
+  "at": "2026-12-26T18:07:49+09:00",
+  "kind": "힘이 되는 글",
+  "title": "깊은 저녁",
+  "line1": "어두운 방 안에서",
+  "line2": "너를 꼭 안아줄게",
+  "attr": "",
+  "mode": "neutral",
+  "song": "김광석 - 서른 즈음에",
+  "source": "gemini",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
