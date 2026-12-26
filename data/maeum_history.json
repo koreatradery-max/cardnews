@@ -741,5 +741,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261226-1140a",
+  "at": "2026-12-26T11:40:28+09:00",
+  "kind": "명언",
+  "title": "알아주지 않는 날",
+  "line1": "남이 나를 알아주지 않아도",
+  "line2": "서운해하지 않는다면 그가 바로 군자다",
+  "attr": "공자 · 『논어』",
+  "mode": "warm",
+  "song": "폴킴 - 너를 만나",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
