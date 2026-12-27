@@ -789,5 +789,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261227-1057a",
+  "at": "2026-12-27T10:57:05+09:00",
+  "kind": "드라마 대사",
+  "title": "망해도 괜찮아",
+  "line1": "망해도 괜찮은 거였구나",
+  "line2": "",
+  "attr": "tvN 〈나의 아저씨〉",
+  "mode": "neutral",
+  "song": "폴킴 - 모든 날, 모든 순간",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
