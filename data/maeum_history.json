@@ -853,5 +853,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261228-1926a",
+  "at": "2026-12-28T19:26:33+09:00",
+  "kind": "감동의 글",
+  "title": "괜한 밤",
+  "line1": "아무 말 없는 방에",
+  "line2": "다정했던 기억을",
+  "attr": "",
+  "mode": "cool",
+  "song": "박효신 - 야생화",
+  "source": "gemini",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
