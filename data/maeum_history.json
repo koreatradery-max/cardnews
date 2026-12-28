@@ -837,5 +837,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261228-1125a",
+  "at": "2026-12-28T11:25:58+09:00",
+  "kind": "명언",
+  "title": "겨울 소나무",
+  "line1": "날이 추워진 뒤에야",
+  "line2": "소나무가 늦게 시든다는 걸 비로소 알게 된다",
+  "attr": "공자 · 『논어』",
+  "mode": "neutral",
+  "song": "적재 - 나랑 같이 걸을래",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
