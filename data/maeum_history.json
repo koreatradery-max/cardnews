@@ -917,5 +917,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261230-0234a",
+  "at": "2026-12-30T02:34:03+09:00",
+  "kind": "드라마 대사",
+  "title": "눈이 부시게",
+  "line1": "오늘을 눈이 부시게 살아가세요.",
+  "line2": "당신은 그럴 자격이 있습니다.",
+  "attr": "JTBC 〈눈이 부시게〉",
+  "mode": "warm",
+  "song": "잔나비 - 주저하는 연인들을 위해",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
