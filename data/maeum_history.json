@@ -949,5 +949,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261230-1855a",
+  "at": "2026-12-30T18:55:20+09:00",
+  "kind": "드라마 대사",
+  "title": "네 탓이 아니야",
+  "line1": "욕을 하든 펑펑 울든",
+  "line2": "다 해도 네 탓은 하지 마",
+  "attr": "tvN 〈슬기로운 감빵생활〉",
+  "mode": "neutral",
+  "song": "옥상달빛 - 수고했어, 오늘도",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
