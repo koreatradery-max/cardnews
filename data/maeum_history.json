@@ -1013,5 +1013,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20270101-0238a",
+  "at": "2027-01-01T02:38:04+09:00",
+  "kind": "명언",
+  "title": "춤추는 별",
+  "line1": "춤추는 별을 낳으려면",
+  "line2": "마음속에 혼돈을 품고 있어야 한다",
+  "attr": "니체 · 『차라투스트라는 이렇게 말했다』",
+  "mode": "cool",
+  "song": "크러쉬 - Beautiful",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
