@@ -981,5 +981,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20261231-1208a",
+  "at": "2026-12-31T12:08:44+09:00",
+  "kind": "감동의 글",
+  "title": "한낮의 쉼",
+  "line1": "오후가 막막할 땐",
+  "line2": "잠깐 멈춰도 괜찮아",
+  "attr": "",
+  "mode": "neutral",
+  "song": "아이유 - 너랑 나",
+  "source": "gemini",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
