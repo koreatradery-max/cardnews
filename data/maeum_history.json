@@ -1029,5 +1029,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20270101-1218a",
+  "at": "2027-01-01T12:18:26+09:00",
+  "kind": "드라마 대사",
+  "title": "위로",
+  "line1": "사람이 사람한테",
+  "line2": "해줄 수 있는 건 용서가 아니라 위로야",
+  "attr": "SBS 〈그 겨울, 바람이 분다〉",
+  "mode": "neutral",
+  "song": "에일리 - 첫눈처럼 너에게 가겠다",
+  "source": "drama",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
