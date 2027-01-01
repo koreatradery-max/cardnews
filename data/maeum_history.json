@@ -1061,5 +1061,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20270102-0245a",
+  "at": "2027-01-02T02:45:16+09:00",
+  "kind": "명언",
+  "title": "한 걸음",
+  "line1": "천 리 길도",
+  "line2": "한 걸음에서 시작된다",
+  "attr": "노자 · 『도덕경』",
+  "mode": "neutral",
+  "song": "AKMU - 200%",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
