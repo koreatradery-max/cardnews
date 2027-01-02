@@ -1,0 +1,46 @@
+{
+ "id": "270101T0800-1",
+ "category": "대형 이슈·속보",
+ "topic": "트럼프 미 대통령이 캐나다 자동차 관세를 35%로 인상하겠다고 밝히며 한국도 거론했다",
+ "headline": [
+  "캐나다 車관세 35%",
+  "트럼프, 한국도 거론",
+  "\"막대한 흑자국이다\""
+ ],
+ "caption": "트럼프 관세 압박에 한국 거론\n\n도널드 트럼프 미국 대통령이 캐나다에 대한 자동차 관세를 35%로 인상한다고 31일 발표했습니다.\n\n트럼프 대통령은 포고문에서 한국을 비롯한 다른 국가들이 관세와 비관세 장벽을 무기로 사용해 막대한 흑자를 창출했다고 주장했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "270101T0800-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "270101T0800-1_1.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20270101015300071",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919100&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918984&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "SBS 뉴스",
+   "뉴스1",
+   "다나와 자동차",
+   "더페어",
+   "밴쿠버 중앙일보",
+   "블록미디어",
+   "아시아경제",
+   "연합뉴스",
+   "이데일리",
+   "재경일보",
+   "제민일보",
+   "토큰포스트"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 대형 이슈·속보\n검증: 언론사 12곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

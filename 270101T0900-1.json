@@ -1,0 +1,53 @@
+{
+ "id": "270101T0900-1",
+ "category": "연예",
+ "topic": "배우 소지섭이 '김부장'으로 데뷔 이래 첫 SBS 연기대상을 수상하며 배우 인생의 정점을 찍었다.",
+ "headline": [
+  "배우 소지섭이",
+  "드라마 김부장으로",
+  "첫 SBS 대상 수상"
+ ],
+ "caption": "소지섭 SBS 연기대상 수상\n\n배우 소지섭이 드라마 김부장으로 데뷔 이래 첫 SBS 연기대상을 수상했습니다.\n\n소지섭은 이번 수상에 대해 배우 인생의 마지막 점을 찍어주신 것 같다고 소감을 밝혔습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "270101T0900-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "270101T0900-1_1.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20270101003400005",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919004&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918353&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "SBS 뉴스",
+   "SPOTV NEWS",
+   "news.sbs.co.kr",
+   "programs.sbs.co.kr",
+   "www.xportsnews.com",
+   "뉴스1",
+   "뉴스핌",
+   "뉴시스",
+   "스타뉴스",
+   "스타데일리뉴스",
+   "스포츠서울",
+   "싱글리스트",
+   "연합뉴스",
+   "이데일리",
+   "이투데이",
+   "일간스포츠",
+   "조이뉴스24",
+   "한국경제",
+   "한국일보"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 연예\n검증: 언론사 19곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

@@ -1,0 +1,41 @@
+{
+ "id": "270101T1200-1",
+ "category": "대형 이슈·속보",
+ "topic": "지난해 한국 수출이 사상 최대치를 기록하며 세계 4위 반열에 올랐다",
+ "headline": [
+  "사상 첫 세계 4위",
+  "역대 최대 수출",
+  "1조 1,931억 달러"
+ ],
+ "caption": "수출 역대 최대 달성\n\n지난해 한국 수출이 역대 최대 기록을 달성했습니다.\n\n산업통상부와 관세청에 따르면 지난해 연간 수출액은 1조 1,931억 달러로 전년 대비 68.2% 증가했습니다.\n\n이에 따라 우리나라는 사상 처음으로 세계 수출 순위 4위에 오를 것으로 전망됩니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "270101T1200-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "270101T1200-1_1.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "270101T1200-1_2.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20270101023953003",
+  "https://www.yna.co.kr/view/AKR20270101032500003",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919348&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "SBS 뉴스",
+   "뉴시스",
+   "연합뉴스"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 대형 이슈·속보\n검증: 언론사 3곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}

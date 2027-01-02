@@ -1,0 +1,46 @@
+{
+ "id": "261231T2000-1",
+ "category": "정치·사회",
+ "topic": "국민의힘이 필리버스터를 일부 해제함에 따라 지방세법 등 주요 일몰법안 2건이 연내 처리 수순을 밟게 되었다.",
+ "headline": [
+  "여야 필리버스터 중단",
+  "지방세법 등 일몰법 2건",
+  "연내 처리 합의"
+ ],
+ "caption": "국민의힘 필버 해제\n\n국민의힘이 필리버스터를 일부 중단하면서 지방세기본법과 지방세법 개정안이 연내 처리될 예정입니다.\n\n여야는 본회의를 열어 두 법안을 처리하고 나머지 일몰법안 3건은 내년 1월 중 논의하기로 합의했습니다.",
+ "cta": "팔로우하고 매일 이슈 받아보세요",
+ "variants": [
+  {
+   "file": "261231T2000-1_0.jpg",
+   "credit": "연합뉴스"
+  },
+  {
+   "file": "261231T2000-1_1.jpg",
+   "credit": "SBS 뉴스"
+  },
+  {
+   "file": "261231T2000-1_2.jpg",
+   "credit": "SBS 뉴스"
+  }
+ ],
+ "sensitive": false,
+ "sources": [
+  "https://www.yna.co.kr/view/AKR20261231156300001",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918759&plink=RSSLINK&cooper=RSSREADER",
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918745&plink=RSSLINK&cooper=RSSREADER"
+ ],
+ "verify": {
+  "publishers": [
+   "MBC 뉴스",
+   "SBS 뉴스",
+   "YTN",
+   "경향신문",
+   "문화일보",
+   "연합뉴스",
+   "한겨레",
+   "한국경제"
+  ],
+  "fixed": []
+ },
+ "label": "[1/1] 정치·사회\n검증: 언론사 8곳 보도 확인 · AI 검수 통과\n🤖 승인 없이 자동 업로드됩니다"
+}
