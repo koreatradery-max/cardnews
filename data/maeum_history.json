@@ -1093,5 +1093,21 @@
   "link": null,
   "threads_link": null,
   "threads_error": null
+ },
+ {
+  "id": "20270102-1838a",
+  "at": "2027-01-02T18:38:09+09:00",
+  "kind": "명언",
+  "title": "마음이 먼저",
+  "line1": "모든 일은 마음이 앞서고",
+  "line2": "마음이 만들어 낸다",
+  "attr": "부처 · 『법구경』",
+  "mode": "warm",
+  "song": "성시경 - 두 사람",
+  "source": "sayings",
+  "status": "failed",
+  "link": null,
+  "threads_link": null,
+  "threads_error": null
  }
 ]
